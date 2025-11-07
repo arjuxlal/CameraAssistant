@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JARVIS HUD Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Grid Overlay -->
+    <div class="grid-overlay"></div>
+    
+    <!-- Video Background -->
+    <video id="videoFeed" autoplay playsinline></video>
+    
+    <!-- Canvas for Object Detection Overlay -->
+    <canvas id="detectionCanvas"></canvas>
+    
+    <!-- Main HUD Container -->
+    <div class="hud-container">
+        <!-- Center Scanning Reticle -->
+        <div class="scanner-container">
+            <div class="scanner-reticle">
+                <!-- Outer Rotating Ring -->
+                <div class="ring ring-outer">
+                    <div class="ring-segment"></div>
+                    <div class="ring-segment"></div>
+                    <div class="ring-segment"></div>
+                    <div class="ring-segment"></div>
+                </div>
+                
+                <!-- Middle Ring -->
+                <div class="ring ring-middle">
+                    <div class="ring-dot"></div>
+                    <div class="ring-dot"></div>
+                    <div class="ring-dot"></div>
+                    <div class="ring-dot"></div>
+                </div>
+                
+                <!-- Inner Pulse Circle -->
+                <div class="ring ring-inner pulse"></div>
+                
+                <!-- Center Crosshair -->
+                <div class="crosshair">
+                    <div class="crosshair-line horizontal"></div>
+                    <div class="crosshair-line vertical"></div>
+                    <div class="center-dot"></div>
+                </div>
+                
+                <!-- Scanning Text -->
+                <div class="scanning-text" id="scanningText">SCANNING...</div>
+                
+                <!-- Object Label Display -->
+                <div class="object-label" id="objectLabel"></div>
+            </div>
+        </div>
+        
+        <!-- JARVIS AI Toggle Icon -->
+        <button id="aiPanelToggle" class="panel-toggle-icon ai-toggle" title="Toggle JARVIS AI Panel">
+            <span class="toggle-icon">🤖</span>
+        </button>
+
+        <!-- Left AI Response Panel -->
+        <div id="aiPanel" class="ai-panel">
+            <div class="panel-header">
+                <div class="panel-title-container">
+                    <span class="panel-icon">🤖</span>
+                    <span class="panel-title">JARVIS AI</span>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="aiStatus">ONLINE</span>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div id="aiResponse" class="ai-response">
+                    <p class="response-line">System initialized.</p>
+                    <p class="response-line">All systems operational.</p>
+                    <p class="response-line">Ready for commands.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Command Interface Toggle Icon -->
+        <button id="consoleToggle" class="panel-toggle-icon console-toggle" title="Toggle Command Interface">
+            <span class="toggle-icon">⌨️</span>
+        </button>
+
+        <!-- Camera Switch Icon -->
+        <button id="cameraSwitch" class="panel-toggle-icon camera-switch" title="Switch Camera">
+            <span class="toggle-icon">📷</span>
+        </button>
+        
+        <!-- Bottom Command Console -->
+        <div id="commandConsole" class="command-console">
+            <div class="console-header">
+                <div class="console-title-container">
+                    <span class="console-icon">⌨️</span>
+                    <span>COMMAND INTERFACE</span>
+                </div>
+            </div>
+            <div class="console-input-container">
+                <input 
+                    type="text" 
+                    id="commandInput" 
+                    class="console-input" 
+                    placeholder="Enter command or speak..."
+                    autocomplete="off"
+                >
+                <button id="micButton" class="mic-button" title="Voice Input">
+                    <span class="mic-icon">🎤</span>
+                    <div class="mic-pulse"></div>
+                </button>
+                <button id="sendButton" class="send-button" title="Send">
+                    <span class="send-icon">📤</span>
+                </button>
+            </div>
+            <div id="commandHistory" class="command-history"></div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Initializing JARVIS Systems...</div>
+            <div id="loadingStatus" class="loading-status">Loading AI models...</div>
+        </div>
+    </div>
+    
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+    
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
